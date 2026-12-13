@@ -3,7 +3,19 @@
 [![Tests](https://github.com/recite/retract/actions/workflows/check.yml/badge.svg)](https://github.com/recite/retract/actions/workflows/check.yml)
 [![Release](https://img.shields.io/github/v/release/recite/retract)](https://github.com/recite/retract/releases)
 
-Check bibliography files against [Retraction Watch](https://gitlab.com/crossref/retraction-watch-data). The action reports retractions, corrections, expressions of concern, and reinstatements with the bibliography filename, citation key, notice date, and supporting links. Exact DOI matches and possible metadata matches are separate.
+Check BibTeX and CSL JSON bibliographies against [Retraction Watch](https://gitlab.com/crossref/retraction-watch-data) from the command line or a GitHub Action. The report lists retractions, corrections, expressions of concern, and reinstatements with the bibliography filename, citation key, notice date, and supporting links. It separates exact DOI matches from possible metadata matches.
+
+## Try a local scan
+
+From the root of a checkout with Python 3.11 or newer, scan the bundled example against a small synthetic database. After installation the scan runs offline and creates no GitHub issues.
+
+```sh
+python -m pip install .
+retract-check --scan-root tests/fixtures --paths sample.bib \
+  --database tests/fixtures/notices.csv --dry-run --report report.json
+```
+
+Open `report.json`. The citation `example` matches DOI `10.1234/example` and should produce one finding with status `confirmed_retraction`. This is a test record. For a [real scan](#local-use), point `--scan-root` at your paper and omit `--database` to download the current data. Use the [GitHub Action](#github-action) for scheduled checks.
 
 ## GitHub Action
 
