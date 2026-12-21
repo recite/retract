@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "retract-check"
 version = "3.0.0"
-description = "Check bibliographies against Retraction Watch with traceable match evidence."
+description = "Check BibTeX and CSL JSON bibliographies for retractions and corrections, from the command line or a GitHub Action"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
