@@ -33,7 +33,7 @@ Issues = "https://github.com/recite/retract/issues"
 retract-check = "retract.cli:main"
 
 [project.optional-dependencies]
-dev = ["pytest==9.1.1", "black==26.5.1", "isort==9.0.2", "flake8==7.4.1", "build==1.6.1", "twine==7.0.0"]
+dev = ["pytest==9.1.1", "black==26.10.1", "isort==9.0.2", "flake8==7.4.1", "build==1.6.1", "twine==7.0.0"]
 
 [tool.setuptools.packages.find]
 include = ["retract*"]
