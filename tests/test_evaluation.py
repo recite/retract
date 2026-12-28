@@ -1,4 +1,5 @@
 import json
+from collections import Counter
 from dataclasses import replace
 from pathlib import Path
 
@@ -15,6 +16,40 @@ def test_doi_groups_are_disjoint_and_masked():
     assert len({q["doi_label"] for q in queries}) == len(queries)
     assert all(q["split"] == split_for(q["doi_label"]) for q in queries)
     assert all(not q["citation"]["doi"] for q in queries)
+
+
+def test_frozen_candidate_coverage():
+    rows = load_lines(ROOT / "evaluation/results.predictions.jsonl.gz")
+    sizes = Counter(len(r["candidates"]) for r in rows)
+    assert sizes == {0: 15, 5: 2, 6: 2, 10: 2948}
+    assert all(c["cosine"] > 0 for r in rows for c in r["candidates"])
+    test = [r for r in rows if r["split"] == "test"]
+    positives = [r for r in test if r["in_database"]]
+    background = [r for r in test if not r["in_database"]]
+    assert len(positives) == 614
+    assert sum(not r["usable"] for r in positives) == 6
+    assert sum(not r["usable"] for r in background) == 7
+    assert (
+        sum(
+            r["usable"]
+            and all(c["identity"] != r["doi_label"] for c in r["candidates"])
+            for r in positives
+        )
+        == 2
+    )
+
+
+def test_frozen_stress_test_without_correct_candidates():
+    policy = json.loads((ROOT / "retract/policy.json").read_text())
+    rows = load_lines(ROOT / "evaluation/results.predictions.jsonl.gz")
+    wrong = Counter()
+    for row in rows:
+        if not row["in_database"] or not row["usable"]:
+            continue
+        remaining = [c for c in row["candidates"] if c["identity"] != row["doi_label"]]
+        if choose(remaining, policy) is not None:
+            wrong[row["split"]] += 1
+    assert wrong == {"train": 5, "validation": 5, "test": 2}
 
 
 def test_production_decisions_match_frozen_heldout_evaluation():

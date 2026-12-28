@@ -12,7 +12,7 @@ A DOI's SHA-256 determines its partition: 40% training, 30% validation, 30% test
 
 ## Selection and held-out test
 
-We compared normalized exact titles, whole-title string similarity, and character TF–IDF cosine similarity. All methods used TF–IDF retrieval against the full notice catalog and the same available year, author, and journal evidence. Each query has ten retrieved candidates, including near-title wrong-DOI negatives; a true candidate is not injected if retrieval misses it.
+We compared normalized exact titles, whole-title string similarity, and character TF–IDF cosine similarity. All methods used TF–IDF retrieval against the full notice catalog and the same available year, author, and journal evidence. Each query gets up to ten candidates with positive cosine similarity. Of 2,967 queries, 2,948 had ten candidates, two had six, two had five, and 15 had none. We kept all queries in the evaluation and never added a missing true match.
 
 Thresholds, corroboration requirements, year tolerance, and ambiguity margins were searched on the development partitions. Policies had to make zero wrong links in training and validation; among those, validation recall selected the winner. Test labels were not used to choose the policy. The selected policy is in `retract/policy.json`.
 
@@ -22,9 +22,11 @@ Thresholds, corroboration requirements, year tolerance, and ambiguity margins we
 | Whole-title similarity | 565 | 0 | 94.8% |
 | TF–IDF cosine | 564 | 0 | 94.6% |
 
-The selected whole-title rule produced 576 correct links, zero false links, 38 missed matching queries, and 303 correctly rejected background queries on the 917-query test set. Recall was 93.8%. Zero observed false links does not establish perfect precision or a low deployment false-alert rate; the benchmark contains many more positives than a typical paper's bibliography. Top-ten retrieval contained the correct DOI for 99.3% of all positive queries; the remaining misses cannot be repaired by changing the final decision threshold alone.
+On the 917-query test set, the selected whole-title rule recovered 576 of 614 matching DOIs (93.8% recall) and made zero false links. Of the 38 misses, six queries lacked enough metadata to check, two more lacked the correct DOI among the candidates, and the rule declined the remaining 30 despite retrieving the correct DOI. Across all splits, retrieval returned the correct DOI for 1,954 of 1,968 positive queries (99.3%).
 
-After selection, a harder stress test removed every correct-DOI candidate from positive queries. The unchanged policy produced 5 wrong links in 758 training queries, 5 in 596 validation queries, and 2 in 614 test queries. This challenge measures rejection when the true record is unavailable. It exposed similar versions, errata, and related articles. It was not used to retune the policy; metadata findings remain explicitly provisional.
+The benchmark counts all 303 background queries as true negatives because none produced a link. The scanner could check 296 of them. It reports the other seven as uncheckable. Zero observed false links does not establish perfect precision or a low deployment false-alert rate. The benchmark contains many more positives than a typical paper's bibliography.
+
+After selection, a harder stress test removed every correct-DOI candidate from the frozen lists for positive queries without refilling them. The unchanged policy produced 5 wrong links in 758 training queries, 5 in 596 validation queries, and 2 in 614 test queries. This challenge measures rejection when the true record is unavailable. It exposed similar versions, errata, and related articles. It was not used to retune the policy; metadata findings remain explicitly provisional.
 
 This is a cross-source metadata benchmark, not a representative sample of messy human-authored bibliographies. Separate regression fixtures cover accents, malformed entries, missing fields, and short or ambiguous titles. Local parser checks also used the user's bibliographies without adding their contents to this repository. A later matching change must use a new untouched test cohort if it is informed by these published test errors.
 
