@@ -165,6 +165,6 @@ def notice_status(notice, related):
         dates = [
             datetime.strptime(n.date.split()[0], "%m/%d/%Y") for n in reinstatements
         ]
-    except (ValueError, IndexError):
+    except ValueError, IndexError:
         return "status_uncertain"
     return "reinstated" if max(dates) >= retraction_date else "confirmed_retraction"
