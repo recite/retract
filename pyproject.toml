@@ -7,7 +7,7 @@ name = "retract-check"
 version = "3.0.0"
 description = "Check BibTeX and CSL JSON bibliographies for retractions and corrections, from the command line or a GitHub Action"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.14"
 license = "MIT"
 authors = [{name = "Gaurav Sood"}]
 keywords = ["retractions", "bibliography", "bibtex", "research", "github-actions"]
@@ -40,7 +40,7 @@ include = ["retract*"]
 
 [tool.black]
 line-length = 88
-target-version = ["py311"]
+target-version = ["py314"]
 
 [tool.isort]
 profile = "black"

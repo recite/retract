@@ -7,7 +7,7 @@ Check BibTeX and CSL JSON bibliographies against [Retraction Watch](https://gitl
 
 ## Try a local scan
 
-From the root of a checkout with Python 3.11 or newer, scan the bundled example against a small synthetic database. After installation the scan runs offline and creates no GitHub issues.
+From the root of a checkout with Python 3.14 or newer, scan the bundled example against a small synthetic database. After installation the scan runs offline and creates no GitHub issues.
 
 ```sh
 python -m pip install .
@@ -89,7 +89,7 @@ JSON reports and the Actions summary are the primary outputs. Badge generation i
 
 ## Local use
 
-Python 3.11 or newer is required.
+Python 3.14 or newer is required.
 
 ```sh
 python -m pip install .
